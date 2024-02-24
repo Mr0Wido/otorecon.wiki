@@ -1,5 +1,3 @@
-## Manuel Installation of some tools in Otorecon
-
 First you need golan-go for a lot of tools.
 
 ```bash
