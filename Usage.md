@@ -1,14 +1,7 @@
-Firstly you don't need to call Otorecon tool like this `python3 otorecon.py`. You can just run `otorecon` command in your terminal.
-
-### Full Scan
-I combined five functions with each other and I created the full scan function this way.
-```bash
-$ python3 otorecon.py -fs domain_name
-$ otorecon -fs domain_name
-``` 
+## OTORECON
 
 ### Basic Information Scan
-I use __dnmasscan__ and __whatweb__ tools for this function. 
+I use __dnmasscan, whatweb, whois, google_dork, github_dork__ tools for this function. 
 
 ```bash
 $ python3 otorecon.py -bs all -d example.com
@@ -23,12 +16,12 @@ I use ten tools for this function. These tools are;
  - subfinder 
  - assetfinder
  - findomain
- - sublist3r
- - theharvester
+ - theHarvester
  - crtsh
- - shuffledns - names.txt
- - dnsgen
- - wfuzz - all.txt
+ - cero
+ - scilla
+ - shuffledns - all.txt
+ - dnsgen - names.txt
  - altdns - words.txt
 
 ```bash
@@ -46,7 +39,7 @@ I use __httpx__ tools for this function.
 ```bash
 $ python3 otorecon.py -fl domain_list.txt
 $ python3 otorecon.py -fl domain_list.txt -p 443,8443,80,8080
-$ python3 otorecon.py -fl domain_list.txt -sc 200
+$ python3 otorecon.py -fl domain_list.txt -sc 200,404
 $ python3 otorecon.py -fl domain_list.txt -clr
 $ python3 otorecon.py -fl domain_list.txt -p 443,8443,80,8080 -sc 200 -clr
 ```
@@ -61,15 +54,12 @@ Flags |    | Description
 This function first crawls URLs using a lot of tools. After that, the function can parse the results to the two files. One of these files just keeps URLs with ending .js and the other file doesn't keep any .js URL. Then the function gets information from the js file and for the other file places FUZZ in the parameters inside the URLs. I use 11 tools for this function. These tools are;
 - crawler.py
 - waymac.py
-- cocrawl.py
-- archive.py
 - waybackurls
 - gau
 - getJS
 - katana
 - cariddi
 - hakrawler
-- golinkFinder
 
 ```bash
 $ python3 otorecon.py -cs all -cl domain_list.txt -cp
@@ -80,13 +70,13 @@ Flags |    | Description
 --- | --- | ---
 -cs | --crawler_scan | Specify crawler tools to run or use "all"
 -cl | --crawler_list | Crawler list for the crawler scan.
--cp | --crawler_param | Crawler result parameter.
+-cp | --crawler_param | Extracting parameters and extracting js files on endpoints.
 -d | --domain_name | Domain name to scan.
 
 
 
 ### Get Screenshot
-This function takes screenshots domains or urls. I use gowitness for this function.
+This function takes screenshots of domains or URLs. I use gowitness for this function.
 
 ```bash
 $ python3 otorecon.py -gsc domain_list.txt
@@ -97,7 +87,7 @@ Flags |    | Description
 
 
 ### Directory Search Scan 
-This function search directories using gobuster with domain list or domain. And the function have 4 wordlists option. These wordlists are;
+This function searches directories using gobuster with a domain list or a domain. And the function has 4 wordlist options. These wordlists are;
 - rd1000.txt
 - raft.txt
 - dirm2_3.txt
