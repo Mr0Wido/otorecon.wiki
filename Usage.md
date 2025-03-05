@@ -53,7 +53,6 @@ Flags |    | Description
 ### Crawler Scan
 This function first crawls URLs using a lot of tools. After that, the function can parse the results to the two files. One of these files just keeps URLs with ending .js and the other file doesn't keep any .js URL. Then the function gets information from the js file and for the other file places FUZZ in the parameters inside the URLs. I use 11 tools for this function. These tools are;
 - crawler.py
-- waymac.py
 - waybackurls
 - gau
 - getJS
@@ -70,7 +69,7 @@ Flags |    | Description
 --- | --- | ---
 -cs | --crawler_scan | Specify crawler tools to run or use "all"
 -cl | --crawler_list | Crawler list for the crawler scan.
--cp | --crawler_param | Extracting parameters and extracting js files on endpoints.
+-cp | --crawler_param | Extracting parameters.
 -d | --domain_name | Domain name to scan.
 
 
